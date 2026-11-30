@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hapus Akun — Seruni</title>
+  <meta name="description" content="Minta penghapusan akun Seruni tanpa memasang aplikasi.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-head wrap">
+    <a class="brand" href="index.html">
+      <span class="name">Seruni</span>
+      <span class="tag">merawat bersama</span>
+    </a>
+    <nav aria-label="Navigasi">
+      <ul class="nav">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="privacy.html">Kebijakan Privasi</a></li>
+        <li><a href="delete-account.html" aria-current="page">Hapus Akun</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Hapus akun Seruni</h1>
+      <p class="lead">Kamu bisa menghapus akun langsung dari aplikasi (Pengaturan). Halaman ini untuk kamu yang tidak memakai aplikasi — atau ingin memintanya lewat sini.</p>
+    </section>
+
+    <div class="callout">
+      <strong>Punya langganan Seruni+?</strong> Seruni tidak membatalkan langganan. Langgananmu tetap berjalan sampai kamu menghentikannya sendiri di Google Play. Menghapus akun tidak otomatis menghentikan tagihan.
+    </div>
+
+    <div class="card">
+      <h2>Minta penghapusan</h2>
+      <p>Isi alamat email akun Google yang kamu pakai untuk masuk Seruni. Kami hanya memproses permintaan setelah kamu membalas konfirmasi dari alamat itu.</p>
+
+      <form id="delete-form" class="prose">
+        <div class="field">
+          <label for="email">Email akun Google <span class="req">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="nama@example.com">
+        </div>
+        <div class="field">
+          <label for="reason">Alasan (opsional)</label>
+          <textarea id="reason" name="reason" placeholder="Boleh dikosongkan."></textarea>
+        </div>
+        <button type="submit" class="btn danger full">Kirim permintaan</button>
+      </form>
+
+      <p class="small" style="margin-top:12px">Tombol di atas membuka aplikasi email kamu dengan permintaan yang sudah terisi, ditujukan ke <a href="mailto:halo@seruni.app">halo@seruni.app</a>. Kalau tidak terbuka, kirim email langsung ke alamat itu.</p>
+    </div>
+
+    <div class="card">
+      <h2>Setelah kamu mengirim</h2>
+      <p>Permintaan diproses manual paling lambat <strong>2 hari kerja</strong> — dan hanya setelah kamu membalas konfirmasi dari alamat email akun Google itu. Permintaan yang tidak bisa diverifikasi tidak diproses.</p>
+      <p>Saat akun dihapus: identitasmu (nama, identitas Google, keanggotaan, undangan, catatan Consent) dan file foto ikut terhapus. Catatan Keluarga tetap ada, dan tanda yang kamu buat kehilangan namamu. Data yang dihapus bisa masih ada di cadangan sampai 7 hari.</p>
+    </div>
+  </main>
+
+  <footer class="site-foot wrap">
+    <p>© 2026 Seruni. Bukan alat medis.</p>
+    <p><a href="privacy.html">Kebijakan Privasi</a> · <a href="index.html">Beranda</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('delete-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var reason = document.getElementById('reason').value.trim();
+      var subject = encodeURIComponent('Permintaan hapus akun Seruni');
+      var body = encodeURIComponent(
+        'Saya minta akun Seruni saya dihapus.\n\n' +
+        'Email akun Google: ' + email + '\n' +
+        (reason ? 'Alasan: ' + reason + '\n' : '') +
+        '\nSaya paham permintaan diproses setelah saya membalas konfirmasi dari alamat ini.'
+      );
+      window.location.href = 'mailto:halo@seruni.app?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
